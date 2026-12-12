@@ -61,8 +61,11 @@ def parse(question, previous=None):
         prev={}
     metric=hits[0] if hits else prev.get("metric")
     period="q"+quarters[0] if quarters else "2026" if years else prev.get("period")
-    group=groups[0] if groups else (prev.get("group","total") if not hits else "total")
-    region=regs[0] if regs else (None if "все регионы" in q or "без фильтра" in q or hits else prev.get("region"))
+    followup=bool(re.match(r"^(?:а|теперь)\b",q)) or not hits
+    group=groups[0] if groups else (prev.get("group","total") if followup else "total")
+    region=regs[0] if regs else (None if "все регионы" in q or "без фильтра" in q or not followup else prev.get("region"))
+    if not (hits or groups or years or quarters or regs or "все регионы" in q or "без фильтра" in q):
+        return {"clarify":"Уточните, какой параметр запроса нужно изменить."}
     if not metric or not period:
         return {"clarify":"Укажите метрику (выручка, валовая прибыль, количество заказов) и период 2026 года."}
     return validate({"metric":metric,"period":period,"group":group,"region":region})
