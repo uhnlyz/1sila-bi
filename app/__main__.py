@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path not in ("/api/ask","/api/confirm"):
             return self.json(404,{"error":"Не найдено"})
-        # Reject cross-origin browser requests; local demonstration only.
+        # Разрешаем запросы только с локальной страницы.
         if self.headers.get("Origin") not in (None,"http://127.0.0.1:8000","http://localhost:8000"):
             return self.json(403,{"error":"Недопустимый источник запроса"})
         if self.headers.get_content_type()!="application/json":
