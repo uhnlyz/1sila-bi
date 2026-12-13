@@ -41,7 +41,7 @@ def interpret(question):
     if re.sub(r"[\s?!.,]+","",remaining):
         return {"clarify": "Этот фильтр или период пока не поддерживается. Доступен 2026 год, итог, по месяцам или по регионам."}
     if not re.search(r"\b2026\b",q):
-        return {"clarify": "Уточните период: в демо доступны данные за январь–ноябрь 2026 года. Добавьте «за 2026 год»."}
+        return {"clarify": "Уточните период: в демо доступны данные за январь-ноябрь 2026 года. Добавьте «за 2026 год»."}
     return {"metric": hits[0], "group": group}
 
 def answer(path, question):
