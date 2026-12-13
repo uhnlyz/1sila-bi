@@ -1,4 +1,4 @@
-"""Read-only query compiler. Demo scope is set at server startup."""
+"""Сборка и выполнение запросов с учётом прав доступа."""
 import sqlite3
 from pathlib import Path
 from .analytics import METRICS, GROUPS, UPDATED
