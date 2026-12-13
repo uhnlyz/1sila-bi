@@ -1,4 +1,4 @@
-"""Untrusted model output is only a candidate, never SQL or authorization."""
+"""Разбор вопросов и проверка параметров."""
 import json
 import os
 import re
@@ -26,7 +26,7 @@ def validate(candidate):
     return dict(candidate)
 
 def parse(question, previous=None):
-    """Recognize only explicit supported words; reject unknown constraints."""
+    """Разбор вопроса по правилам."""
     q=question.lower().replace("ё","е").strip()
     hits=[k for k,s in METRICS.items() if re.search(s[4],q)]
     if not hits and "прибыл" in q:
@@ -71,7 +71,7 @@ def parse(question, previous=None):
     return validate({"metric":metric,"period":period,"group":group,"region":region})
 
 def model_suggestion(question, previous=None):
-    """Optional local Ollama. A candidate always needs explicit human confirmation."""
+    """Получение параметров от Ollama для подтверждения пользователем."""
     model=os.getenv("OLLAMA_MODEL")
     if not model:
         return None
