@@ -23,7 +23,11 @@ class ServiceTest(unittest.TestCase):
     def test_context(self):
         first=ask(self.db,"Выручка по месяцам за 2026 год")
         second=ask(self.db,"А по регионам?",first["intent"])
-        self.assertEqual(first["total"],second["total"])
+        self.assertEqual(first["total"], 6062100)
+        self.assertEqual(first["total"], second["total"])
+        self.assertEqual({row["label"]: row["value"] for row in second["rows"]}, {
+            "Москва": 1863400, "Северо-Запад": 2020700, "Урал": 2178000,
+        })
         self.assertEqual(len(first["rows"]),11)
         self.assertEqual(len(second["rows"]),3)
 
@@ -31,7 +35,8 @@ class ServiceTest(unittest.TestCase):
         result=ask(self.db,"Валовая прибыль за 2 квартал 2026 по Москве")
         with sqlite3.connect(self.db) as c:
             expected=c.execute("SELECT SUM(amount-cost) FROM sales WHERE status='completed' AND region='Москва' AND sale_date>='2026-04-01' AND sale_date<'2026-07-01'").fetchone()[0]
-        self.assertEqual(result["total"],expected)
+        self.assertEqual(result["total"], expected)
+        self.assertEqual(result["total"], 169785)
 
     def test_scope_and_explicit_denial(self):
         result=ask(self.db,"Выручка по регионам за 2026 год",scope="moscow")
