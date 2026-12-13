@@ -1,4 +1,4 @@
-"""Deterministic demo analytics; no LLM or user-provided SQL."""
+"""Тестовые данные и формулы метрик."""
 import re
 import sqlite3
 from pathlib import Path
